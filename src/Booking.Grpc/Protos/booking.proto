@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option csharp_namespace = "Booking.Grpc";
+
+package booking;
+
+service BookingService {
+  rpc GetUserBookings (GetUserBookingsRequest) returns (GetUserBookingsResponse);
+}
+
+message GetUserBookingsRequest {
+  string userId = 1;
+}
+
+message BookingItem {
+  string bookingId = 1;
+  string roomId = 2;
+  string checkIn = 3;
+  string checkOut = 4;
+}
+
+message GetUserBookingsResponse {
+  repeated BookingItem bookings = 1;
+}
